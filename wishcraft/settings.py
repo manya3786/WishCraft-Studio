@@ -2,7 +2,11 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "wishcraft-personal-development-key-change-before-public-hosting"
 DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "10.203.67.239"]
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "wishcraft-studio.onrender.com",
+]
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
