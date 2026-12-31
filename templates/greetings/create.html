@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<section class="formwrap"><span class="eyebrow">CREATE SOMETHING PERSONAL</span><h1>New greeting</h1><p>Fill in the details. You can add more photos and videos after creating it.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<label for="memory_files">Photos / videos (you can select multiple)</label><input id="memory_files" type="file" name="memory_files" accept="image/*,video/*" multiple><button class="btn" type="submit">Create greeting ↗</button></form></section>{% endblock %}

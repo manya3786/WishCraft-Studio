@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><span class="eyebrow">YOUR PERSONAL MEMORY SPACE</span><h1>Make a little moment<br><em>unforgettable.</em></h1><p>Create a beautiful greeting page with photos, videos, a letter and a QR code.</p><a class="btn" href="{% url 'create_greeting' %}">Create your first greeting ↗</a></section>
+<h2>Your greetings</h2>{% if greetings %}<div class="cards">{% for g in greetings %}<a class="gcard" href="{% url 'greeting_detail' g.slug %}"><span class="pill">{{ g.get_occasion_display }}</span><h3>{{ g.title }}</h3><p>For {{ g.recipient_name }}</p><small>Created {{ g.created_at|date:"d M Y" }}</small></a>{% endfor %}</div>{% else %}<div class="empty">Your greeting collection is waiting. Create a greeting to get started.</div>{% endif %}
+{% endblock %}

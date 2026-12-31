@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ greeting.title }}{% endblock %}{% block content %}
+<section class="publichero"><span class="eyebrow">{{ greeting.get_occasion_display }} · A PERSONAL NOTE</span><h1>{{ greeting.title }}</h1><p class="intro">{{ greeting.intro }}</p><div class="spark">✦ ✧ ✦</div><h2>Dear {{ greeting.recipient_name }},</h2><p class="message">{{ greeting.message|linebreaksbr }}</p></section>
+{% if greeting.memories.all %}<h2 class="center">A little journey in memories</h2><div class="gallery">{% for m in greeting.memories.all %}{% if m.is_video %}<video controls playsinline src="{% url "protected_memory_file" greeting.slug m.id %}"></video>{% else %}<figure><img src="{% url "protected_memory_file" greeting.slug m.id %}" alt="{{ m.caption }}"><figcaption>{{ m.caption }}</figcaption></figure>{% endif %}{% endfor %}</div>{% endif %}
+{% if greeting.letter %}<section class="letter"><span class="eyebrow">A LITTLE LETTER</span><h2>Just for you ✉</h2><p>{{ greeting.letter|linebreaksbr }}</p></section>{% endif %}
+{% if greeting.music %}<audio controls autoplay loop class="audio"><source src="{% url "protected_music_file" greeting.slug %}"></audio>{% endif %}
+<div class="endnote">Made especially for you <span>♥</span></div>{% endblock %}
